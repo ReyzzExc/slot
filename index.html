@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Casino - Demo Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel */
+        :root {
+            --primary: #0a3d62;
+            --secondary: #1e5f8a;
+            --accent: #f9ca24;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --darker: #1a252f;
+            --casino-red: #c0392b;
+            --casino-green: #27ae60;
+            --casino-purple: #8e44ad;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #1a3a5f 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header dan Navigasi */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(249, 202, 36, 0.7);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            text-shadow: 0 0 5px rgba(249, 202, 36, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--light);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--accent);
+        }
+        
+        .user-panel {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .balance-container {
+            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
+            padding: 0.7rem 1.2rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .balance-label {
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        .balance-amount {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #e1b12c);
+            color: var(--dark);
+            box-shadow: 0 4px 10px rgba(249, 202, 36, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(249, 202, 36, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 61, 98, 0.85), rgba(10, 61, 98, 0.95)), 
+                        url('https://images.unsplash.com/photo-1543365067-f488401f5c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1515992854631-13de43ba2341?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--casino-purple), #9b59b6);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .promo-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .promo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .promo-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Game Categories */
+        .categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+        
+        .category {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .category.active {
+            background: var(--accent);
+            color: var(--dark);
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(249, 202, 36, 0.3);
+        }
+        
+        .category:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Game Grid */
+        .games-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+        
+        .game-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(249, 202, 36, 0.3);
+        }
+        
+        .game-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--casino-red);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .game-image {
+            height: 180px;
+            background: linear-gradient(135deg, #1a3a5f, #2c3e50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+        }
+        
+        .game-info {
+            padding: 1.2rem;
+        }
+        
+        .game-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        
+        .game-provider {
+            font-size: 0.9rem;
+            color: #95a5a6;
+            margin-bottom: 0.8rem;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .game-rating {
+            color: var(--accent);
+        }
+        
+        .game-volatility {
+            color: var(--casino-red);
+        }
+        
+        .play-btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .play-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 10px rgba(30, 95, 138, 0.4);
+        }
+        
+        /* Live Casino Section */
+        .live-casino {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .live-tables {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .live-table {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .table-header {
+            background: var(--casino-red);
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-title {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .table-status {
+            background: var(--success);
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .table-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .dealer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .dealer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 2px solid var(--accent);
+        }
+        
+        /* Demo Games Section */
+        .demo-games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .demo-game {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .demo-game h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        /* Slot Machine */
+        .slot-machine {
+            background: linear-gradient(135deg, #1a3a5f, #0a1929);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 20px rgba(249, 202, 36, 0.2);
+        }
+        
+        .slot-display {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .slot-reel {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--dark);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+            border: 3px solid #ddd;
+        }
+        
+        .slot-controls {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .slot-controls button {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .bet-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1rem;
+            border-radius: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .bet-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            background: var(--secondary);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .bet-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        /* Roulette Table */
+        .roulette-table {
+            background: linear-gradient(135deg, var(--casino-green), #2ecc71);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .roulette-wheel {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border: 5px solid #2c3e50;
+        }
+        
+        .roulette-wheel::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 2;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .roulette-numbers {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin-top: 1rem;
+        }
+        
+        .roulette-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            background: white;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .roulette-number.red {
+            background: var(--casino-red);
+            color: white;
+        }
+        
+        .roulette-number.black {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .roulette-number.green {
+            background: var(--casino-green);
+            color: white;
+        }
+        
+        .roulette-number:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Blackjack Table */
+        .blackjack-table {
+            background: linear-gradient(135deg, #0a3d62, #1e5f8a);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+        }
+        
+        .blackjack-table::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            opacity: 0.1;
+            border-radius: 10px;
+        }
+        
+        .blackjack-cards {
+            display: flex;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+        
+        .card {
+            width: 80px;
+            height: 120px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            color: var(--dark);
+            font-weight: bold;
+        }
+        
+        .card.red {
+            color: var(--casino-red);
+        }
+        
+        .card-top, .card-bottom {
+            font-size: 1.2rem;
+        }
+        
+        .card-center {
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        .blackjack-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        /* Jackpot Banner */
+        .jackpot-banner {
+            background: linear-gradient(135deg, var(--casino-red), #e74c3c);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .jackpot-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1515992854631-13de43ba2341?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            opacity: 0.1;
+        }
+        
+        .jackpot-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            margin: 1rem 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #95a5a6;
+        }
+        
+        .warning {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 6px;
+        }
+        
+        .warning h3 {
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .promo-banner {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .slot-display {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .demo-games {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .spinning {
+            animation: spin 0.5s linear infinite;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e1b12c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <h1>ROYAL<span>CASINO</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#"><i class="fas fa-dice"></i> Slot</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Live Casino</a></li>
+                    <li><a href="#"><i class="fas fa-trophy"></i> Sportsbook</a></li>
+                    <li><a href="#"><i class="fas fa-gift"></i> Promosi</a></li>
+                    <li><a href="#"><i class="fas fa-wallet"></i> Pembayaran</a></li>
+                </ul>
+            </nav>
+            <div class="user-panel">
+                <div class="balance-container">
+                    <span class="balance-label">Saldo Anda:</span>
+                    <div class="balance-amount">
+                        <i class="fas fa-coins"></i>
+                        <span id="balance">1.000.000</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="depositBtn">
+                    <i class="fas fa-plus"></i> Deposit
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-user"></i> Profil
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>ROYAL CASINO - PLATFORM DEMO</h2>
+            <p>Nikmati pengalaman kasino online terbaik dengan uang virtual. Semua permainan ini hanya untuk hiburan dan demonstrasi.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i> Main Sekarang
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-gift"></i> Klaim Bonus Selamat Datang
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i> Cara Bermain
+                </button>
+            </div>
+        </section>
+
+        <!-- Promo Banner -->
+        <section class="promo-banner">
+            <div class="promo-content">
+                <div class="promo-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="promo-text">
+                    <h3>BONUS SELAMAT DATANG 100%</h3>
+                    <p>Deposit pertama Anda akan dilipatgandakan hingga Rp 1.000.000</p>
+                </div>
+            </div>
+            <button class="btn btn-primary">
+                <i class="fas fa-gift"></i> Klaim Sekarang
+            </button>
+        </section>
+
+        <!-- Game Categories -->
+        <section class="categories">
+            <div class="category active">
+                <i class="fas fa-th-large"></i> Semua Permainan
+            </div>
+            <div class="category">
+                <i class="fas fa-dice"></i> Slot Populer
+            </div>
+            <div class="category">
+                <i class="fas fa-users"></i> Live Casino
+            </div>
+            <div class="category">
+                <i class="fas fa-trophy"></i> Jackpot
+            </div>
+            <div class="category">
+                <i class="fas fa-chess-board"></i> Permainan Meja
+            </div>
+            <div class="category">
+                <i class="fas fa-futbol"></i> Sportsbook
+            </div>
+            <div class="category">
+                <i class="fas fa-star"></i> Favorit
+            </div>
+            <div class="category">
+                <i class="fas fa-history"></i> Terbaru
+            </div>
+        </section>
+
+        <!-- Popular Slots Section -->
+        <section class="games-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i> Slot Populer
+                </h2>
+                <a href="#" class="btn btn-secondary">
+                    Lihat Semua <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="games-grid">
+                <!-- Game 1 -->
+                <div class="game-card">
+                    <div class="game-badge">HOT</div>
+                    <div class="game-image">
+                        <span>🦁</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Book of Ra Deluxe</h3>
+                        <p class="game-provider">by hanzz leviathan</p>
+                        <div class="game-stats">
+                            <span class="game-rating">
+                                <i class="fas fa-star"></i> 4.8
+                            </span>
+                            <span class="game-volatility">Tinggi</span>
+                        </div>
+                        <button class="play-btn" data-game="book-of-ra">
+                            <i class="fas fa-play"></i> Main Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="game-card">
+                    <div class="game-badge" style="background: var(--casino-purple)">NEW</div>
+                    <div class="game-image">
+                        <span>🍀</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Gates of Olympus</h3>
+                        <p class="game-provider">by Pragmatic Play</p>
+                        <div class="game-stats">
+                            <span class="game-rating">
+                                <i class="fas fa-star"></i> 4.9
+                            </span>
+                            <span class="game-volatility">Sedang</span>
+                        </div>
+                        <button class="play-btn" data-game="gates-of-olympus">
+                            <i class="fas fa-play"></i> Main Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="game-card">
+                    <div class="game-image">
+                        <span>🍒</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Sweet Bonanza</h3>
+                        <p class="game-provider">by Pragmatic Play</p>
+                        <div class="game-stats">
+                            <span class="game-rating">
+                                <i class="fas fa-star"></i> 4.7
+                            </span>
+                            <span class="game-volatility">Rendah</span>
+                        </div>
+                        <button class="play-btn" data-game="sweet-bonanza">
+                            <i class="fas fa-play"></i> Main Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 4 -->
+                <div class="game-card">
+                    <div class="game-badge">POPULER</div>
+                    <div class="game-image">
+                        <span>🐺</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Wolf Gold</h3>
+                        <p class="game-provider">by Pragmatic Play</p>
+                        <div class="game-stats">
+                            <span class="game-rating">
+                                <i class="fas fa-star"></i> 4.6
+                            </span>
+                            <span class="game-volatility">Sedang</span>
+                        </div>
+                        <button class="play-btn" data-game="wolf-gold">
+                            <i class="fas fa-play"></i> Main Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Casino Section -->
+        <section class="games-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-broadcast-tower"></i> Live Casino
+                </h2>
+                <a href="#" class="btn btn-secondary">
+                    Lihat Semua <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="live-casino">
+                <div class="live-tables">
+                    <!-- Live Table 1 -->
+                    <div class="live-table">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-chess-queen"></i> Baccarat VIP
+                            </div>
+                            <div class="table-status">
+                                <i class="fas fa-circle"></i> LIVE
+                            </div>
+                        </div>
+                        <div class="table-content">
+                            <div class="dealer-info">
+                                <div class="dealer-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4>Dealer Jessica</h4>
+                                    <p>Batas: 500K - 10JT</p>
+                                </div>
+                            </div>
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i> Masuk Meja
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Table 2 -->
+                    <div class="live-table">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-dice"></i> Roulette Eropa
+                            </div>
+                            <div class="table-status">
+                                <i class="fas fa-circle"></i> LIVE
+                            </div>
+                        </div>
+                        <div class="table-content">
+                            <div class="dealer-info">
+                                <div class="dealer-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4>Dealer Michael</h4>
+                                    <p>Batas: 100K - 5JT</p>
+                                </div>
+                            </div>
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i> Masuk Meja
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Table 3 -->
+                    <div class="live-table">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-flag"></i> Blackjack Classic
+                            </div>
+                            <div class="table-status">
+                                <i class="fas fa-circle"></i> LIVE
+                            </div>
+                        </div>
+                        <div class="table-content">
+                            <div class="dealer-info">
+                                <div class="dealer-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4>Dealer Sophia</h4>
+                                    <p>Batas: 200K - 8JT</p>
+                                </div>
+                            </div>
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i> Masuk Meja
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Games Section -->
+        <section class="demo-games">
+            <!-- Slot Machine Demo -->
+            <div class="demo-game">
+                <h3><i class="fas fa-dice"></i> Slot Machine Demo</h3>
+                <div class="slot-machine">
+                    <div class="slot-display">
+                        <div class="slot-reel" id="reel1">🍒</div>
+                        <div class="slot-reel" id="reel2">🍋</div>
+                        <div class="slot-reel" id="reel3">🍊</div>
+                    </div>
+                    
+                    <div class="bet-controls">
+                        <button class="bet-btn" id="decreaseBet">-</button>
+                        <div class="bet-amount" id="currentBet">100</div>
+                        <button class="bet-btn" id="increaseBet">+</button>
+                    </div>
+                    
+                    <div class="slot-controls">
+                        <button class="btn btn-primary" id="spinBtn">
+                            <i class="fas fa-redo"></i> Putar
+                        </button>
+                        <button class="play-btn" id="autoSpinBtn">
+                            <i class="fas fa-sync"></i> Auto Putar
+                        </button>
+                    </div>
+                    
+                    <div id="resultMessage"></div>
+                </div>
+            </div>
+            
+            <!-- Roulette Demo -->
+            <div class="demo-game">
+                <h3><i class="fas fa-dice"></i> Roulette Demo</h3>
+                <div class="roulette-table">
+                    <div class="roulette-wheel">
+                        <div class="roulette-numbers">
+                            <div class="roulette-number red">1</div>
+                            <div class="roulette-number black">2</div>
+                            <div class="roulette-number red">3</div>
+                            <div class="roulette-number black">4</div>
+                            <div class="roulette-number red">5</div>
+                            <div class="roulette-number black">6</div>
+                        </div>
+                    </div>
+                    <div class="bet-controls">
+                        <button class="bet-btn">-</button>
+                        <div class="bet-amount">500</div>
+                        <button class="bet-btn">+</button>
+                    </div>
+                    <div class="slot-controls">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-play"></i> Putar Roda
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blackjack Demo -->
+            <div class="demo-game">
+                <h3><i class="fas fa-flag"></i> Blackjack Demo</h3>
+                <div class="blackjack-table">
+                    <h4>Dealer</h4>
+                    <div class="blackjack-cards">
+                        <div class="card red">
+                            <div class="card-top">A</div>
+                            <div class="card-center">♠</div>
+                            <div class="card-bottom">A</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-top">?</div>
+                            <div class="card-center">?</div>
+                            <div class="card-bottom">?</div>
+                        </div>
+                    </div>
+                    
+                    <h4>Pemain</h4>
+                    <div class="blackjack-cards">
+                        <div class="card red">
+                            <div class="card-top">10</div>
+                            <div class="card-center">♥</div>
+                            <div class="card-bottom">10</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-top">7</div>
+                            <div class="card-center">♣</div>
+                            <div class="card-bottom">7</div>
+                        </div>
+                    </div>
+                    
+                    <div class="blackjack-controls">
+                        <button class="btn btn-primary">Hit</button>
+                        <button class="btn btn-secondary">Stand</button>
+                        <button class="btn btn-secondary">Double</button>
+                        <button class="btn btn-secondary">Split</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jackpot Banner -->
+        <section class="jackpot-banner">
+            <h3><i class="fas fa-trophy"></i> JACKPOT PROGRESIF</h3>
+            <div class="jackpot-amount pulse">
+                Rp 4.582.950.120
+            </div>
+            <p>Jackpot bisa meledak kapan saja! Bermainlah sekarang untuk kesempatan menang besar!</p>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;">
+                <i class="fas fa-bolt"></i> BERMAIN SEKARANG
+            </button>
+        </section>
+
+        <!-- Warning Section -->
+        <section class="warning">
+            <h3><i class="fas fa-exclamation-triangle"></i> PERINGATAN PENTING</h3>
+            <p>Website ini adalah DEMONSTRASI semata. Semua transaksi menggunakan uang virtual dan tidak ada uang sungguhan yang terlibat. Judi dapat menyebabkan ketagihan dan kerugian finansial. Bermainlah dengan bertanggung jawab.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Tentang Kami</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-info-circle"></i> Tentang Royal Casino</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> Keamanan & Lisensi</a></li>
+                    <li><a href="#"><i class="fas fa-newspaper"></i> Berita & Blog</a></li>
+                    <li><a href="#"><i class="fas fa-briefcase"></i> Karir</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Bantuan</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> Panduan Bermain</a></li>
+                    <li><a href="#"><i class="fas fa-hand-holding-usd"></i> Cara Deposit</a></li>
+                    <li><a href="#"><i class="fas fa-download"></i> Cara Withdraw</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Permainan</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-dice"></i> Slot Online</a></li>
+                    <li><a href="#"><i class="fas fa-chess-queen"></i> Live Casino</a></li>
+                    <li><a href="#"><i class="fas fa-futbol"></i> Sportsbook</a></li>
+                    <li><a href="#"><i class="fas fa-puzzle-piece"></i> Permainan Lain</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kontak & Dukungan</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-comments"></i> Live Chat 24/7</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Email Support</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> Telepon</a></li>
+                    <li><a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Royal Casino - Demo Version © 2023. Semua hak cipta dilindungi undang-undang.</p>
+            <p>Website ini hanya untuk tujuan edukasi dan hiburan. Tidak melibatkan uang sungguhan. Judi dapat menyebabkan ketagihan. Bermainlah dengan bertanggung jawab.</p>
+        </div>
+    </footer>
+
+    <!-- Deposit Modal -->
+    <div class="modal" id="depositModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h3><i class="fas fa-wallet"></i> Deposit Uang Virtual</h3>
+            <p>Saldo virtual Anda akan diisi ulang menjadi 1.000.000 koin. Ini hanya untuk keperluan demonstrasi.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="confirmDeposit">
+                    <i class="fas fa-check"></i> Konfirmasi
+                </button>
+                <button class="btn btn-secondary" id="cancelDeposit">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variabel global
+        let balance = 1000000;
+        let currentBet = 100;
+        let isSpinning = false;
+        let autoSpinInterval = null;
+        
+        // Elemen DOM
+        const balanceElement = document.getElementById('balance');
+        const currentBetElement = document.getElementById('currentBet');
+        const decreaseBetBtn = document.getElementById('decreaseBet');
+        const increaseBetBtn = document.getElementById('increaseBet');
+        const spinBtn = document.getElementById('spinBtn');
+        const autoSpinBtn = document.getElementById('autoSpinBtn');
+        const resultMessage = document.getElementById('resultMessage');
+        const depositBtn = document.getElementById('depositBtn');
+        const depositModal = document.getElementById('depositModal');
+        const confirmDepositBtn = document.getElementById('confirmDeposit');
+        const cancelDepositBtn = document.getElementById('cancelDeposit');
+        const closeModalBtn = document.getElementById('closeModal');
+        const playButtons = document.querySelectorAll('.play-btn');
+        
+        // Simbol untuk slot
+        const symbols = ['🍒', '🍋', '🍊', '🍇', '🔔', '💎', '7️⃣', '🍀'];
+        
+        // Format angka dengan pemisah ribuan
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        
+        // Update tampilan saldo
+        function updateBalance() {
+            balanceElement.textContent = formatNumber(balance);
+        }
+        
+        // Update tampilan taruhan
+        function updateBet() {
+            currentBetElement.textContent = formatNumber(currentBet);
+        }
+        
+        // Putar slot
+        function spinSlot() {
+            if (isSpinning) return;
+            
+            if (balance < currentBet) {
+                resultMessage.innerHTML = "<i class='fas fa-exclamation-circle'></i> Saldo tidak cukup!";
+                resultMessage.style.color = "var(--danger)";
+                return;
+            }
+            
+            isSpinning = true;
+            balance -= currentBet;
+            updateBalance();
+            
+            resultMessage.innerHTML = "<i class='fas fa-sync spinning'></i> Memutar...";
+            resultMessage.style.color = "var(--accent)";
+            
+            // Animasi putaran
+            const reels = [document.getElementById('reel1'), document.getElementById('reel2'), document.getElementById('reel3')];
+            const spinDuration = 1500; // ms
+            const spinInterval = 100; // ms
+            
+            let spins = 0;
+            const maxSpins = 20; // Jumlah putaran sebelum berhenti
+            
+            const spinIntervalId = setInterval(() => {
+                reels.forEach(reel => {
+                    const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+                    reel.textContent = randomSymbol;
+                    reel.classList.add('spinning');
+                });
+                
+                spins++;
+                
+                if (spins >= maxSpins) {
+                    clearInterval(spinIntervalId);
+                    
+                    // Hasil akhir
+                    const results = [
+                        symbols[Math.floor(Math.random() * symbols.length)],
+                        symbols[Math.floor(Math.random() * symbols.length)],
+                        symbols[Math.floor(Math.random() * symbols.length)]
+                    ];
+                    
+                    reels.forEach((reel, index) => {
+                        reel.textContent = results[index];
+                        reel.classList.remove('spinning');
+                    });
+                    
+                    // Cek kemenangan
+                    checkWin(results);
+                    isSpinning = false;
+                }
+            }, spinInterval);
+        }
+        
+        // Cek hasil putaran
+        function checkWin(results) {
+            if (results[0] === results[1] && results[1] === results[2]) {
+                // Jackpot - semua simbol sama
+                const winAmount = currentBet * 10;
+                balance += winAmount;
+                resultMessage.innerHTML = `<i class='fas fa-trophy'></i> JACKPOT! Anda menang ${formatNumber(winAmount)} koin!`;
+                resultMessage.style.color = "var(--success)";
+                
+                // Animasi kemenangan
+                resultMessage.classList.add('pulse');
+                setTimeout(() => {
+                    resultMessage.classList.remove('pulse');
+                }, 3000);
+            } else if (results[0] === results[1] || results[1] === results[2] || results[0] === results[2]) {
+                // Dua simbol sama
+                const winAmount = currentBet * 2;
+                balance += winAmount;
+                resultMessage.innerHTML = `<i class='fas fa-coins'></i> Anda menang ${formatNumber(winAmount)} koin!`;
+                resultMessage.style.color = "var(--success)";
+            } else {
+                resultMessage.innerHTML = "<i class='fas fa-times'></i> Coba lagi!";
+                resultMessage.style.color = "var(--light)";
+            }
+            
+            updateBalance();
+        }
+        
+        // Auto spin
+        function toggleAutoSpin() {
+            if (autoSpinInterval) {
+                clearInterval(autoSpinInterval);
+                autoSpinInterval = null;
+                autoSpinBtn.innerHTML = "<i class='fas fa-sync'></i> Auto Putar";
+                return;
+            }
+            
+            if (balance < currentBet) {
+                resultMessage.innerHTML = "<i class='fas fa-exclamation-circle'></i> Saldo tidak cukup!";
+                resultMessage.style.color = "var(--danger)";
+                return;
+            }
+            
+            autoSpinBtn.innerHTML = "<i class='fas fa-stop'></i> Berhenti";
+            autoSpinInterval = setInterval(() => {
+                if (balance >= currentBet && !isSpinning) {
+                    spinSlot();
+                } else {
+                    clearInterval(autoSpinInterval);
+                    autoSpinInterval = null;
+                    autoSpinBtn.innerHTML = "<i class='fas fa-sync'></i> Auto Putar";
+                    resultMessage.innerHTML = "<i class='fas fa-exclamation-circle'></i> Auto Putar dihentikan!";
+                    resultMessage.style.color = "var(--danger)";
+                }
+            }, 2000);
+        }
+        
+        // Event Listeners
+        decreaseBetBtn.addEventListener('click', () => {
+            if (currentBet > 100) {
+                currentBet -= 100;
+                updateBet();
+            }
+        });
+        
+        increaseBetBtn.addEventListener('click', () => {
+            if (currentBet < 10000) {
+                currentBet += 100;
+                updateBet();
+            }
+        });
+        
+        spinBtn.addEventListener('click', spinSlot);
+        
+        autoSpinBtn.addEventListener('click', toggleAutoSpin);
+        
+        depositBtn.addEventListener('click', () => {
+            depositModal.style.display = 'flex';
+        });
+        
+        confirmDepositBtn.addEventListener('click', () => {
+            balance = 1000000;
+            updateBalance();
+            depositModal.style.display = 'none';
+            
+            // Notifikasi deposit berhasil
+            resultMessage.innerHTML = "<i class='fas fa-check-circle'></i> Deposit berhasil! Saldo telah diisi ulang.";
+            resultMessage.style.color = "var(--success)";
+            setTimeout(() => {
+                resultMessage.textContent = '';
+            }, 3000);
+        });
+        
+        cancelDepositBtn.addEventListener('click', () => {
+            depositModal.style.display = 'none';
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            depositModal.style.display = 'none';
+        });
+        
+        // Tutup modal saat klik di luar
+        window.addEventListener('click', (e) => {
+            if (e.target === depositModal) {
+                depositModal.style.display = 'none';
+            }
+        });
+        
+        // Event listener untuk tombol main game
+        playButtons.forEach(button => {
+            if (!button.id) {
+                button.addEventListener('click', () => {
+                    const gameName = button.dataset.game || "ini";
+                    alert(`Permainan "${gameName}" sedang dimuat...\n\nPERINGATAN: Ini hanya versi demo. Tidak ada uang sungguhan yang terlibat.\n\nSelamat bersenang-senang!`);
+                });
+            }
+        });
+        
+        // Inisialisasi
+        updateBalance();
+        updateBet();
+        
+        // Animasi jackpot
+        const jackpotAmount = document.querySelector('.jackpot-amount');
+        setInterval(() => {
+            const currentJackpot = parseInt(jackpotAmount.textContent.replace(/[^\d]/g, ''));
+            const newJackpot = currentJackpot + Math.floor(Math.random() * 10000);
+            jackpotAmount.textContent = `Rp ${formatNumber(newJackpot)}`;
+        }, 3000);
+    </script>
+</body>
+</html>
